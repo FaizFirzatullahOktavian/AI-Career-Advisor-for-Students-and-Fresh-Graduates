@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Advisor Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">🚀</div>
+                <h2>CareerAI</h2>
+                <span class="brand-badge">Pro</span>
+            </div>
+            
+            <p class="sidebar-subtitle">Powered by Groq + LangGraph</p>
+            
+            <div class="sidebar-nav">
+                <a href="/" class="nav-item active">
+                    <span class="nav-icon">💬</span>
+                    <span>Konsultasi</span>
+                </a>
+                <a href="/history" class="nav-item">
+                    <span class="nav-icon">📚</span>
+                    <span>Riwayat</span>
+                </a>
+            </div>
+
+            <div class="sidebar-features">
+                <div class="feature-item">
+                    <span class="feature-icon">🎯</span>
+                    <div>
+                        <span class="feature-label">Career Recommendation</span>
+                        <span class="feature-desc">Rekomendasi karier terbaik</span>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">📈</span>
+                    <div>
+                        <span class="feature-label">Skill Gap Analysis</span>
+                        <span class="feature-desc">Analisis kesenjangan skill</span>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">⭐</span>
+                    <div>
+                        <span class="feature-label">Match Score</span>
+                        <span class="feature-desc">Skor kecocokan karier</span>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🗺️</span>
+                    <div>
+                        <span class="feature-label">Learning Roadmap</span>
+                        <span class="feature-desc">Peta jalan belajar</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="status-dot"></div>
+                <span>AI Online</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-content">
+                    <div>
+                        <h1>Career Planning Assistant</h1>
+                        <p>Temukan jalur karier terbaik berdasarkan skill, minat, dan pengalaman Anda</p>
+                    </div>
+                    <a href="/history" class="header-history-btn">
+                        📚 Riwayat Konsultasi
+                    </a>
+                </div>
+            </div>
+
+            <!-- Chat Section -->
+            <div class="chat-wrapper">
+                <div class="chat-header">
+                    <div class="chat-header-info">
+                        <span class="chat-status-dot"></span>
+                        <span class="chat-status-text">AI Assistant siap membantu</span>
+                    </div>
+                </div>
+                
+                <div id="chat-box">
+                    <div class="ai-msg welcome-msg">
+                        <div class="msg-avatar">🤖</div>
+                        <div class="msg-content">
+                            <div class="msg-bubble">
+                                <p>Halo! 👋 Saya adalah CareerAI Assistant Anda.</p>
+                                <p style="margin-top: 8px; color: #94a3b8; font-size: 0.9rem;">
+                                    Mulai dengan mengisi form di bawah atau tanyakan langsung tentang karier Anda.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input">
+                    <input
+                        type="text"
+                        id="message"
+                        placeholder="Tanyakan tentang karier..."
+                        class="chat-input-field"
+                    >
+                    <button onclick="sendMessage()" type="button" class="chat-send-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Form Section -->
+            <div class="form-section">
+                <div class="form-header">
+                    <h3>📝 Analisis Karier Mendalam</h3>
+                    <p>Isi data diri Anda untuk mendapatkan rekomendasi karier yang lebih akurat</p>
+                </div>
+
+                <form action="/analyze" method="post" enctype="multipart/form-data" class="chat-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Jurusan / Pendidikan</label>
+                            <input type="text" name="major" placeholder="Contoh: Teknik Informatika" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Target Karier</label>
+                            <input type="text" name="goal" placeholder="Contoh: Data Scientist" required>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label>Skill yang Dimiliki</label>
+                            <textarea name="skills" placeholder="Tuliskan skill Anda, pisahkan dengan koma" required></textarea>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label>Minat dan Ketertarikan</label>
+                            <textarea name="interest" placeholder="Ceritakan minat dan ketertarikan Anda" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="upload-section">
+                        <label class="upload-box">
+                            <div class="upload-icon">📄</div>
+                            <div class="upload-text">
+                                <span class="upload-title">Upload CV (Opsional)</span>
+                                <span class="upload-sub">Klik atau drag file PDF</span>
+                            </div>
+                            <input type="file" id="cv" name="cv" accept=".pdf">
+                        </label>
+                        <p id="file-name" class="file-name">Belum ada file dipilih</p>
+                    </div>
+
+                    <div id="loading" class="loading">
+                        <div class="spinner"></div>
+                        <p>AI sedang menganalisis data Anda...</p>
+                        <span style="color: #94a3b8; font-size: 0.8rem;">Mohon tunggu beberapa saat</span>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span>Analisis Karier</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            {% if careers %}
+            <div class="results-section">
+                <div class="results-header">
+                    <h2>📊 Hasil Analisis Karier</h2>
+                    <span class="results-badge">AI Generated</span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-icon">💼</span>
+                        <div>
+                            <h4>Karier</h4>
+                            <span>5+</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">📅</span>
+                        <div>
+                            <h4>Roadmap</h4>
+                            <span>6 Bulan</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">🧠</span>
+                        <div>
+                            <h4>AI</h4>
+                            <span>Llama</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-cards">
+                    <div class="result-card">
+                        <div class="result-card-header">
+                            <span class="result-icon">🎯</span>
+                            <h3>Career Recommendation</h3>
+                        </div>
+                        <div class="result-content">
+                            <pre>{{ careers }}</pre>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-card-header">
+                            <span class="result-icon">📈</span>
+                            <h3>Skill Gap Analysis</h3>
+                        </div>
+                        <div class="result-content">
+                            <pre>{{ skill_gap }}</pre>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-card-header">
+                            <span class="result-icon">⭐</span>
+                            <h3>Match Score</h3>
+                        </div>
+                        <div class="result-content">
+                            <pre>{{ match_score }}</pre>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-card-header">
+                            <span class="result-icon">🗺️</span>
+                            <h3>Learning Roadmap</h3>
+                        </div>
+                        <div class="result-content">
+                            <pre>{{ roadmap }}</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <footer>
+                <div class="footer-content">
+                    <span>AI Career Advisor</span>
+                    <span class="footer-divider">•</span>
+                    <span>Powered by FastAPI • LangGraph • Groq</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

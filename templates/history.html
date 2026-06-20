@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Konsultasi - CareerAI</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">🚀</div>
+                <h2>CareerAI</h2>
+                <span class="brand-badge">Pro</span>
+            </div>
+            
+            <p class="sidebar-subtitle">Powered by Groq + LangGraph</p>
+            
+            <div class="sidebar-nav">
+                <a href="/" class="nav-item">
+                    <span class="nav-icon">💬</span>
+                    <span>Konsultasi</span>
+                </a>
+                <a href="/history" class="nav-item active">
+                    <span class="nav-icon">📚</span>
+                    <span>Riwayat</span>
+                </a>
+            </div>
+
+            <div class="sidebar-features">
+                <div class="feature-item">
+                    <span class="feature-icon">🎯</span>
+                    <div>
+                        <span class="feature-label">Career Recommendation</span>
+                        <span class="feature-desc">Rekomendasi karier terbaik</span>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">📈</span>
+                    <div>
+                        <span class="feature-label">Skill Gap Analysis</span>
+                        <span class="feature-desc">Analisis kesenjangan skill</span>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">⭐</span>
+                    <div>
+                        <span class="feature-label">Match Score</span>
+                        <span class="feature-desc">Skor kecocokan karier</span>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🗺️</span>
+                    <div>
+                        <span class="feature-label">Learning Roadmap</span>
+                        <span class="feature-desc">Peta jalan belajar</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="status-dot"></div>
+                <span>AI Online</span>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="header">
+                <div class="header-content">
+                    <div>
+                        <h1>📚 Riwayat Konsultasi</h1>
+                        <p>Semua sesi konsultasi karier Anda</p>
+                    </div>
+                    <a href="/" class="header-history-btn">
+                        ← Kembali ke Beranda
+                    </a>
+                </div>
+            </div>
+
+            <div class="history-container">
+                {% if history %}
+                    {% for item in history %}
+                    <div class="history-card">
+                        <div class="history-card-header">
+                            <div class="history-card-title">
+                                <span class="history-number">#{{ item[0] }}</span>
+                                <span class="history-date">{{ item[9] }}</span>
+                            </div>
+                            <div class="history-card-actions">
+                                <a href="/download/{{ item[0] }}" class="download-btn" target="_blank">
+                                    📄 Download PDF
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="history-card-body">
+                            <div class="history-info-grid">
+                                <div class="history-info-item">
+                                    <span class="history-label">Jurusan</span>
+                                    <span class="history-value">{{ item[1] }}</span>
+                                </div>
+                                <div class="history-info-item">
+                                    <span class="history-label">Target Karier</span>
+                                    <span class="history-value">{{ item[4] }}</span>
+                                </div>
+                            </div>
+                            
+                            <details class="history-details">
+                                <summary>
+                                    <span>📊 Lihat Detail Lengkap</span>
+                                    <span class="details-arrow">›</span>
+                                </summary>
+                                <div class="details-content">
+                                    <div class="detail-item">
+                                        <h4>🎯 Career Recommendation</h4>
+                                        <pre>{{ item[5] }}</pre>
+                                    </div>
+                                    <div class="detail-item">
+                                        <h4>📈 Skill Gap</h4>
+                                        <pre>{{ item[6] }}</pre>
+                                    </div>
+                                    <div class="detail-item">
+                                        <h4>⭐ Match Score</h4>
+                                        <pre>{{ item[7] }}</pre>
+                                    </div>
+                                    <div class="detail-item">
+                                        <h4>🗺️ Roadmap</h4>
+                                        <pre>{{ item[8] }}</pre>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <span class="empty-icon">📭</span>
+                        <h3>Belum ada riwayat konsultasi</h3>
+                        <p>Mulai konsultasi karier Anda sekarang!</p>
+                        <a href="/" class="empty-btn">Mulai Konsultasi →</a>
+                    </div>
+                {% endif %}
+            </div>
+
+            <footer>
+                <div class="footer-content">
+                    <span>AI Career Advisor</span>
+                    <span class="footer-divider">•</span>
+                    <span>Powered by FastAPI • LangGraph • Groq</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
